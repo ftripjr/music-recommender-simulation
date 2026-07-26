@@ -109,3 +109,4 @@ Major streaming services usually do not rely on a single method. They combine:
 ## What I'm Noticing
 
 - Each platform has specializations for their recommendations, but the basis for all of these includes simple metrics. For collaborative filtering, they all value playlists and direct user curation or contributions to help guide these recommendations. They also consider things like a song's skips, number of plays, looped or uninterrupted, and other metrics user interactions. For content-based filtering, things commonly referenced are instrumentation (closely tied with genre's expectations), tempo/bpm (beats per minute), and even things tied closer to metadata, like the year of publication, artists' descriptions of their music, and even made up "micro-genre tags".
+
