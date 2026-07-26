@@ -9,14 +9,14 @@ id,title,artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness
 8,Night Drive Loop,Neon Echo,synthwave,moody,0.75,110,0.49,0.73,0.22
 9,Focus Flow,LoRoom,lofi,focused,0.40,80,0.59,0.60,0.78
 10,Rooftop Lights,Indigo Parade,indie pop,happy,0.76,124,0.81,0.82,0.35
-11,Chanel,Frank Ocean,R&B,moody,0.68,88,0.42,0.71,0.12
-12,Heads Will Roll,Yeah Yeah Yeahs,indie rock,energetic,0.84,128,0.79,0.82,0.08
-13,Poison,Bell Biv DeVoe,R&B,upbeat,0.79,104,0.78,0.86,0.10
-14,Rock My World,Michael Jackson,pop,energetic,0.88,126,0.82,0.87,0.06
+11,Chanel,Frank Ocean,R&B,moody,0.68,110,0.42,0.71,0.12
+12,Heads Will Roll,Yeah Yeah Yeahs,indie rock,energetic,0.84,132,0.79,0.82,0.08
+13,Poison,Bell Biv DeVoe,R&B,upbeat,0.79,112,0.78,0.86,0.10
+14,Rock My World,Michael Jackson,pop,energetic,0.88,96,0.82,0.87,0.06
 15,Don't Get In My Way,BONESAW,rock,intense,0.78,120,0.59,0.68,0.15
 16,Dress Down,Kaoru Akimoto,City pop,relaxed,0.65,108,0.68,0.70,0.38
 17,A Bar Song (Tipsy),Shaboozey,hip-hop,upbeat,0.80,105,0.81,0.84,0.14
-18,Hell At Night,BigXThaPlug,rap,intense,0.76,75,0.40,0.72,0.10
+18,Hell At Night,BigXThaPlug,rap,intense,0.76,149,0.40,0.72,0.10
 19,Tadow,Masego,R&B,groovy,0.70,61,0.72,0.79,0.40
 20,Swan Lake Suite Op. 20a I. Scene Swan Theme,Pyotr Ilyich Tchaikovsky,classical,dramatic,0.65,111,0.62,0.35,0.92
 21,The Devil Went Down To Georgia,Primus,progressive rock,intense,0.82,134,0.65,0.72,0.08
