@@ -2,24 +2,11 @@
 
 ## Project Summary
 
-In this project you will build and explain a small music recommender system.
-
-Your goal is to:
-
-- ~~Represent songs and a user "taste profile" as data~~
-- Design a scoring rule that turns that data into recommendations
-- Evaluate what your system gets right and wrong
-- Reflect on how this mirrors real world AI recommenders
-
-Replace this paragraph with your own summary of what your version does.
-
----
-
-Real world recommenders use collaborative filtering and content-based filtering to give users the next thing they want to see or hear. Spotify uses both collaborative filters by catching immediate signals from their users and combining it with content-based filters like the genre, mood, and other raw data about the song(s). This recommender will focus on using the danceability, valence, and energy to recommend nice party music for its users.
+Real world recommenders use collaborative filtering and content-based filtering to give users the next thing they want to see or hear. Spotify uses both collaborative filters by catching immediate signals from their users and combining it with content-based filters like the genre, mood, and other raw data about the song(s). This Recommender uses preferences given by the user to properly weigh each song's score and rank them in accordance with the user's preferences.
 
 ## How The System Works
 
-This Recommender uses preferences given by the user to properly weigh each song's score and rank them in accordance with the user's preferences. `Song`s use fields like energy, genre, mood, acoustic level/acousticness, valence and danceabililty to compare to the user's preferences. `UserProfile` stores preferences about music choice (genre, mood, energy, acoustic level, etc.) and uses these preferences to recommend songs to match songs with similar vibes. The `Recommender` computes scores for each song by weighing the user's preferences against the song's values, weighing fields based on their vibe relevance, and sorts the scores in descending order. Then returns the recommended songs based on the number of recommendations the users asks for, defaulting to top 5.
+`Song`s use fields like energy, genre, mood, acoustic level/acousticness, valence and danceabililty to compare to the user's preferences. `UserProfile` stores preferences about music choice (genre, mood, energy, acoustic level, etc.) and uses these preferences to recommend songs to match songs with similar vibes. The `Recommender` computes scores for each song by weighing the user's preferences against the song's values, weighing fields based on their vibe relevance, and sorts the scores in descending order. Then returns the recommended songs based on the number of recommendations the users asks for, defaulting to top 5.
 
 1. User declares preferences.
 
