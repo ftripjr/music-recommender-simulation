@@ -38,7 +38,7 @@ This Recommender uses preferences given by the user to properly weigh each song'
 }
 ```
 
-2. For EACH candidate song in catalog:
+3. For EACH candidate song in catalog:
 → Calculate similarity_score (Scoring Rule)
 
 (*required fields)
@@ -59,27 +59,34 @@ energy diff = 1 -abs(song energy - user preferred energy)
 valence diff = 1 - abs(song valence - user's valence)
 dance diff = 1 - abs(pref.dance - song dance)
 
-if bonus weights missing:
 
-score = (vibes * 0.33) + (acoustics * 0.33) + (energy * 0.33)
+**Final Score calculations:**
 
-if bonus weights present:
+```python
+# if bonus weights missing:
+score = (vibes * 0.34) + (acoustics * 0.33) + (energy * 0.33)
 
+# if bonus weights present:
 score = (vibes * 0.2) + (acoustics * 0.2) + (energy * 0.2) + (valence * 0.2) + (dance * 0.2)
+```
 
 → Store [song_id, score]
 
-3. Sort all [song_id, score] pairs:
+4. Sort all [song_id, score] pairs:
+
 → Ranking Rule: sort by score DESC
 
-4. Return top-K (e.g., top 5 songs)
+5. Return top-K (e.g., top 5 songs)
 
-1) user, gives required prefs and maybe an optional pref ->
-2) process, calculate the score weights for every song in the library
-3) output sort the scores in descending order
-4) rank top k scores in score dictionary
+1) user gives prefs to recommender
+2) store user preferences in userprofile
+3) calculate the scores for every song in the library
+4) sort the scores in descending order
+5) return top k scores in score dictionary
 
-The main fields used in this recommender's logic and scoring are danceability, energy, and genre, with valence holding slight relevance. This recommender uses the values for these fields, weighs them accordingly, and returns the recommender score for that song.
+The main fields used in this recommender's logic and scoring are genre, mood, acoustics, and energy, adding valence and dance with equal weight when present in preferences. The reasoning behind this is if the user presented it,  This recommender uses the values for these fields, weighs the present fields accordingly, and returns the recommender score for the library.
+
+There are some slight biases to the genre and mood when both match, to the matched value if only one of the two vibe checkers matches, but if neither match, the bias leans more to acoustics and energy, which may be undesired. But at that point, the recommender won't return great matches anyway because of the vibes not being present in the library of songs.
 
 ## Getting Started
 
