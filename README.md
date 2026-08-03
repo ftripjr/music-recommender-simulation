@@ -6,67 +6,28 @@ Real world recommenders use collaborative filtering and content-based filtering 
 
 ## How The System Works
 
-`Song`s use fields like energy, genre, mood, acoustic level/acousticness, valence and danceabililty to compare to the user's preferences. `UserProfile` stores preferences about music choice (genre, mood, energy, acoustic level, etc.) and uses these preferences to recommend songs to match songs with similar vibes. The `Recommender` computes scores for each song by weighing the user's preferences against the song's values, weighing fields based on their vibe relevance, and sorts the scores in descending order. Then returns the recommended songs based on the number of recommendations the users asks for, defaulting to top 5.
+The recommender uses a functional approach with three main functions:
 
-1. User declares preferences.
+1. **`load_songs(csv_path)`** — Loads song catalog from CSV, converting numeric fields to appropriate types (int for id/tempo, float for continuous values).
 
-2. UserProfile creates a dictionary of the preferences.
-```python
-{
-  # some needed preferences
-  favorite_genre: str
-  favorite_mood: str
-  target_energy: float
-  likes_acoustic: bool
+2. **`score_song(user_prefs, song)`** — Scores a single song against user preferences using a weighted formula based on these components:
 
-  # optional preferences
-  valence : float
-  danceability : float
-}
-```
+   **Required fields:**
+   - **Vibes match** (mood/genre): 1.0 if both match, 0.5 if one matches, 0.0 if neither
+   - **Acoustics preference**: If user likes acoustic → `score = song.acousticness`, else → `score = 1 - song.acousticness`
+   - **Energy diff**: `1 - abs(song.energy - user.energy)`
 
-2. For EACH candidate song in catalog:
-→ Calculate similarity_score (Scoring Rule)
+   **Optional bonus fields:**
+   - **Valence diff**: `1 - abs(song.valence - user.valence)`
+   - **Danceability diff**: `1 - abs(song.danceability - user.danceability)`
 
-(*required fields)
-vibes_match:
+   **Score formula:**
+   - If only required fields: `score = (vibes × 0.34) + (acoustics × 0.33) + (energy × 0.33)`
+   - If all fields present: `score = (vibes × 0.2) + (acoustics × 0.2) + (energy × 0.2) + (valence × 0.2) + (danceability × 0.2)`
 
-- if both genre and mood match, score += 1 (weigh combo)
-- else if song genre match user's preferred genre or song mood matches user's preferred mood, score += .5 
-- else score remains the same
+   Returns tuple of (score, reasons) where reasons is a list of human-readable scoring explanations.
 
-likes_acoustics:
-
-- (1 - abs(user preferred acousticness - song acousticness))
-
-energy diff = 1 -abs(song energy - user preferred energy)
-
-(*bonus weights):
-
-valence diff = 1 - abs(song valence - user's valence)
-dance diff = 1 - abs(pref.dance - song dance)
-
-if bonus weights missing:
-
-score = (vibes * 0.33) + (acoustics * 0.33) + (energy * 0.33)
-
-if bonus weights present:
-
-score = (vibes * 0.2) + (acoustics * 0.2) + (energy * 0.2) + (valence * 0.2) + (dance * 0.2)
-
-→ Store [song_id, score]
-
-3. Sort all [song_id, score] pairs:
-→ Ranking Rule: sort by score DESC
-
-4. Return top-K (e.g., top 5 songs)
-
-1) user, gives required prefs and maybe an optional pref ->
-2) process, calculate the score weights for every song in the library
-3) output sort the scores in descending order
-4) rank top k scores in score dictionary
-
-The main fields used in this recommender's logic and scoring are danceability, energy, and genre, with valence holding slight relevance. This recommender uses the values for these fields, weighs them accordingly, and returns the recommender score for that song.
+3. **`recommend_songs(user_prefs, songs, k=5)`** — Scores all songs, sorts by score descending, and returns top k recommendations as tuples of (song, score, explanation).
 
 ## Getting Started
 
@@ -107,13 +68,25 @@ You can add more tests in `tests/test_recommender.py`.
 
 Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
 
-```
-# e.g.:
-# User profile: genre=indie, mood=chill, energy=low
-# Recommendations:
-#   1. ...
-#   2. ...
-#   3. ...
+```md
+Your Preferences:
+  genre: pop
+  mood: happy
+  energy: 0.8
+
+Top recommendations:
+
+Sunrise City - Score: 0.93
+Reasons:
+  1. Perfect vibe match: happy mood & pop genre (1.0)
+  2. Acoustic preference: 0.82 (prefers produced music)
+  3. Energy match: 0.98 (target 0.8, song 0.82)
+
+Rock My World - Score: 0.78
+Reasons:
+  1. Partial vibe match: genre matches (0.5)
+  2. Acoustic preference: 0.94 (prefers produced music)
+  3. Energy match: 0.92 (target 0.8, song 0.88)
 ```
 
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
